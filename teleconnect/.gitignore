@@ -1,0 +1,18 @@
+# ── Variáveis de ambiente (contêm chaves e senhas) ──────────────
+.env
+.env.*
+!.env.example
+
+# ── Docker volumes locais ───────────────────────────────────────
+docker-data/
+
+# ── Sistema operacional ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDEs / Editores ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
