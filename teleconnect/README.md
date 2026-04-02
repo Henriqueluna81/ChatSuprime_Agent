@@ -102,10 +102,3 @@ docker compose down -v
 ```
 
 ---
-
-## Próximos passos (etapas futuras)
-
-- [ ] Agente IA em Python (FastAPI + LangChain) conectado à Evolution via webhook
-- [ ] Integração com Supabase (banco de negócios: clientes, faturas, chamados)
-- [ ] Dashboard ERP (React + TypeScript + Supabase)
-- [ ] Nginx + SSL para produção
