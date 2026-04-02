@@ -1,0 +1,49 @@
+version: "3.8"
+
+services:
+  # ── Evolution API ──────────────────────────────────────────────
+  evolution-api:
+    image: atendai/evolution-api:v2.1.1
+    container_name: evolution_api
+    restart: always
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env.evolution
+    volumes:
+      - evolution_instances:/evolution/instances
+    depends_on:
+      - evolution-postgres
+      - evolution-redis
+    networks:
+      - teleconnect_net
+
+  # ── PostgreSQL exclusivo da Evolution ──────────────────────────
+  evolution-postgres:
+    image: postgres:16-alpine
+    container_name: evolution_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: evolution
+      POSTGRES_PASSWORD: evolution_pass_2024
+      POSTGRES_DB: evolution_db
+    volumes:
+      - evolution_pg_data:/var/lib/postgresql/data
+    networks:
+      - teleconnect_net
+
+  # ── Redis (cache de sessões) ───────────────────────────────────
+  evolution-redis:
+    image: redis:7-alpine
+    container_name: evolution_redis
+    restart: always
+    networks:
+      - teleconnect_net
+
+volumes:
+  evolution_instances:
+  evolution_pg_data:
+
+networks:
+  teleconnect_net:
+    driver: bridge
